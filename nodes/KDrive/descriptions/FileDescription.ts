@@ -1,0 +1,271 @@
+import type { INodeProperties } from 'n8n-workflow';
+
+export const fileOperations: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['file'] } },
+		options: [
+			{
+				name: 'Copy',
+				value: 'copy',
+				action: 'Copy a file',
+				description: 'Duplicate a file into another folder',
+			},
+			{
+				name: 'Delete',
+				value: 'delete',
+				action: 'Delete a file',
+				description: 'Move a file to the trash',
+			},
+			{
+				name: 'Download',
+				value: 'download',
+				action: 'Download a file',
+				description: 'Download a file as binary data',
+			},
+			{
+				name: 'Get',
+				value: 'get',
+				action: 'Get a file',
+				description: 'Get file metadata',
+			},
+			{
+				name: 'Move',
+				value: 'move',
+				action: 'Move a file',
+				description: 'Move a file to another folder',
+			},
+			{
+				name: 'Rename',
+				value: 'rename',
+				action: 'Rename a file',
+			},
+			{
+				name: 'Search',
+				value: 'search',
+				action: 'Search files',
+				description: 'Search across the drive by name and filters',
+			},
+			{
+				name: 'Share (Create Link)',
+				value: 'share',
+				action: 'Create a share link for a file',
+			},
+			{
+				name: 'Upload',
+				value: 'upload',
+				action: 'Upload a file',
+				description: 'Upload binary data into a folder',
+			},
+		],
+		default: 'upload',
+	},
+];
+
+export const fileFields: INodeProperties[] = [
+	{
+		displayName: 'Drive ID',
+		name: 'driveId',
+		type: 'string',
+		default: '',
+		placeholder: 'Leave empty to use the default from credentials',
+		displayOptions: { show: { resource: ['file'] } },
+	},
+
+	{
+		displayName: 'File ID',
+		name: 'fileId',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: { resource: ['file'], operation: ['download', 'get', 'delete', 'rename', 'share'] },
+		},
+	},
+	{
+		displayName: 'Put Output File in Field',
+		name: 'binaryPropertyName',
+		type: 'string',
+		default: 'data',
+		required: true,
+		hint: 'The name of the output binary field to store the file',
+		displayOptions: { show: { resource: ['file'], operation: ['download'] } },
+	},
+
+	{
+		displayName: 'Parent Folder ID',
+		name: 'parentId',
+		type: 'string',
+		required: true,
+		default: '',
+		description: 'ID of the folder to upload into. Use folder → list to discover it.',
+		displayOptions: { show: { resource: ['file'], operation: ['upload'] } },
+	},
+	{
+		displayName: 'File Name',
+		name: 'fileName',
+		type: 'string',
+		default: '',
+		description: 'Leave empty to use the binary file name',
+		displayOptions: { show: { resource: ['file'], operation: ['upload'] } },
+	},
+	{
+		displayName: 'Input Binary Field',
+		name: 'binaryPropertyName',
+		type: 'string',
+		default: 'data',
+		required: true,
+		hint: 'The name of the input binary field containing the file to upload',
+		displayOptions: { show: { resource: ['file'], operation: ['upload'] } },
+	},
+	{
+		displayName: 'Conflict Resolution',
+		name: 'conflict',
+		type: 'options',
+		default: 'rename',
+		options: [
+			{ name: 'Rename', value: 'rename', description: 'Auto-rename if a file with the same name exists' },
+			{ name: 'Version', value: 'version', description: 'Upload as a new version of the existing file' },
+			{ name: 'Error', value: 'error', description: 'Fail if the file already exists' },
+		],
+		displayOptions: { show: { resource: ['file'], operation: ['upload'] } },
+	},
+
+	{
+		displayName: 'File ID',
+		name: 'fileId',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: { show: { resource: ['file'], operation: ['move', 'copy'] } },
+	},
+	{
+		displayName: 'Destination Folder ID',
+		name: 'destinationId',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: { show: { resource: ['file'], operation: ['move', 'copy'] } },
+	},
+	{
+		displayName: 'New Name',
+		name: 'newName',
+		type: 'string',
+		default: '',
+		description: 'Optional. Leave empty to keep the original name.',
+		displayOptions: { show: { resource: ['file'], operation: ['copy'] } },
+	},
+
+	{
+		displayName: 'New Name',
+		name: 'newName',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: { show: { resource: ['file'], operation: ['rename'] } },
+	},
+
+	{
+		displayName: 'Share Options',
+		name: 'shareOptions',
+		type: 'collection',
+		placeholder: 'Add option',
+		default: {},
+		displayOptions: { show: { resource: ['file'], operation: ['share'] } },
+		options: [
+			{
+				displayName: 'Password',
+				name: 'password',
+				type: 'string',
+				typeOptions: { password: true },
+				default: '',
+				description: 'Protect the link with a password',
+			},
+			{
+				displayName: 'Expiration (ISO 8601)',
+				name: 'validUntil',
+				type: 'string',
+				default: '',
+				placeholder: '2026-12-31T23:59:59Z',
+			},
+			{
+				displayName: 'Permission',
+				name: 'permission',
+				type: 'options',
+				default: 'read',
+				options: [
+					{ name: 'Read', value: 'read' },
+					{ name: 'Write', value: 'write' },
+				],
+			},
+			{
+				displayName: 'Allow Downloads',
+				name: 'canDownload',
+				type: 'boolean',
+				default: true,
+			},
+		],
+	},
+
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		default: '',
+		description: 'Free-text search across file names and (when indexed) contents',
+		displayOptions: { show: { resource: ['file'], operation: ['search'] } },
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: { show: { resource: ['file'], operation: ['search'] } },
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		default: 50,
+		typeOptions: { minValue: 1, maxValue: 500 },
+		displayOptions: { show: { resource: ['file'], operation: ['search'], returnAll: [false] } },
+	},
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add filter',
+		default: {},
+		displayOptions: { show: { resource: ['file'], operation: ['search'] } },
+		options: [
+			{
+				displayName: 'Type',
+				name: 'type',
+				type: 'options',
+				default: 'file',
+				options: [
+					{ name: 'Any', value: '' },
+					{ name: 'File', value: 'file' },
+					{ name: 'Folder', value: 'dir' },
+				],
+			},
+			{
+				displayName: 'Extension',
+				name: 'extension',
+				type: 'string',
+				default: '',
+				placeholder: 'pdf',
+			},
+			{
+				displayName: 'Modified After (ISO 8601)',
+				name: 'modifiedAfter',
+				type: 'string',
+				default: '',
+			},
+		],
+	},
+];

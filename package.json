@@ -1,0 +1,60 @@
+{
+  "name": "n8n-nodes-infomaniak-kdrive",
+  "version": "0.1.0",
+  "description": "n8n community node for Infomaniak kDrive — list, download, upload, manage files and share links.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "infomaniak",
+    "kdrive",
+    "ksuite",
+    "cloud-storage",
+    "switzerland"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/YOUR_USER/n8n-nodes-infomaniak-kdrive",
+  "author": {
+    "name": "YOUR NAME",
+    "email": "you@example.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USER/n8n-nodes-infomaniak-kdrive.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "lint": "eslint nodes credentials --ext .ts",
+    "lintfix": "eslint nodes credentials --ext .ts --fix",
+    "prepublishOnly": "npm run build && npm run lint"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/InfomaniakKDriveApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/KDrive/KDrive.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/parser": "~7.15.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "gulp": "^5.0.0",
+    "n8n-workflow": "*",
+    "prettier": "^3.3.2",
+    "typescript": "^5.5.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
